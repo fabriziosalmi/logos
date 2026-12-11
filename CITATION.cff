@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+type: software
+message: "If you use logos in research, benchmarks, or production documentation, please cite it as below."
+title: "logos"
+abstract: "Dynamic SVG asset generation service built in Go"
+authors:
+  - family-names: "Salmi"
+    given-names: "Fabrizio"
+    alias: "fabriziosalmi"
+repository-code: "https://github.com/fabriziosalmi/logos"
+url: "https://github.com/fabriziosalmi/logos"
+license: "MIT"
+version: "1.0.0"
+date-released: "2026-04-02"
+keywords:
+  - "api"
+  - "golang"
+  - "image-generation"
+  - "self-hosted"
+  - "svg"
+  - "go"
+  - "open-source"
