@@ -226,7 +226,7 @@ docker compose up -d
 
 ## Third-Party Licenses
 
-Icon packs: Lucide (ISC), Heroicons (MIT). See [THIRD_PARTY_LICENSES.md](file:///Users/fab/Documents/git/logos/THIRD_PARTY_LICENSES.md).
+Icon packs: Lucide (ISC), Heroicons (MIT). See [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
 ## License
 
