@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `logos help`, and a Go test suite for the command line that runs in CI
+
+### Changed
+
+- `logos render` rejects an unknown format, color, animation or shape instead of drawing a fallback
+- `logos render <app>` rejects arguments after the app name and flags that do not apply to a configured app, and uses `defaults.format` when `--format` is not given
+- A file set with `--config` or `CONFIG_PATH` must exist; `logos render` also reads `CONFIG_PATH`
+- An unknown command prints the usage and exits with 2 instead of starting the server
+
+### Fixed
+
+- The server starts without a configuration file, with the built-in defaults
+- `logos render --shape=lucide:rocket` draws the icon instead of a circle
+- `logos render <app>` draws the shape of the app
+
 ## [1.0.0] - 2026-04-02
 
 ### Added

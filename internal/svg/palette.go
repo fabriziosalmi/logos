@@ -141,6 +141,12 @@ func ResolveHex(val string) string {
 	return "ffffff"
 }
 
+// ValidColor checks if a value is a named color or a hex value without "#".
+func ValidColor(val string) bool {
+	_, ok := AllColors[val]
+	return ok || hexPattern.MatchString(val)
+}
+
 // ColorCount returns the total number of named colors.
 func ColorCount() int {
 	return len(AllColors)

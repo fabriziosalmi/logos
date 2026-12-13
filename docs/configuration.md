@@ -7,7 +7,9 @@ Logos reads configuration from YAML:
 - `config.yaml` (local, not committed)
 - `config.sample.yaml` (repository sample and fallback)
 
-Set `CONFIG_PATH` to load a different file path.
+Set `CONFIG_PATH` to load a different file path. That file must exist: there is no fallback when it is missing.
+
+Without `CONFIG_PATH`, `config.yaml` and then `config.sample.yaml` are looked up in the current folder. If neither exists, the server starts with the built-in defaults and no apps.
 
 ## server
 
