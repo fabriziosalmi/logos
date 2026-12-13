@@ -5,6 +5,8 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
+	"math"
+	"strconv"
 	"strings"
 	"sync"
 )
@@ -417,7 +419,10 @@ func Render(opts RenderOptions) RenderResult {
 	}
 
 	// Transform + texture wrapper
-	transform := logoTransform(opts.Format, opts.Scene, dim)
+	transform := ""
+	if opts.CustomPath == "" { // a custom path already fills its own canvas
+		transform = logoTransform(opts.Format, opts.Scene, dim)
+	}
 	filterAttr := TextureFilterAttr(texture)
 
 	if transform != "" || filterAttr != "" {
@@ -524,7 +529,13 @@ func renderBadge(buf *bytes.Buffer, count int, dim Format, format string) {
 	case "hero":
 		cx, cy, r, fontSize = float64(dim.Width)-80, 80, 60, 52
 	default:
-		cx, cy, r, fontSize = 26, 6, 5, 7
+		if fillsCanvas(format, dim) {
+			s := float64(dim.Width) / 32
+			cx, cy, r, fontSize = 26*s, 6*s, 5*s, 7*s
+		} else {
+			s := cardScale(dim)
+			cx, cy, r, fontSize = float64(dim.Width)-60*s, 60*s, 45*s, 40*s
+		}
 	}
 
 	label := fmt.Sprintf("%d", count)
@@ -535,9 +546,21 @@ func renderBadge(buf *bytes.Buffer, count int, dim Format, format string) {
 
 	fmt.Fprintf(buf, `
   <g class="badge">
-    <circle cx="%.0f" cy="%.0f" r="%.0f" fill="#ef4444"/>
-    <text x="%.0f" y="%.0f" text-anchor="middle" dominant-baseline="central" fill="#fff" font-family="system-ui,sans-serif" font-size="%.0fpx" font-weight="700">%s</text>
-  </g>`, cx, cy, r, cx, cy, fontSize, label)
+    <circle cx="%s" cy="%s" r="%s" fill="#ef4444"/>
+    <text x="%s" y="%s" text-anchor="middle" dominant-baseline="central" fill="#fff" font-family="system-ui,sans-serif" font-size="%spx" font-weight="700">%s</text>
+  </g>`, num(cx), num(cy), num(r), num(cx), num(cy), num(fontSize), label)
+}
+
+// fillsCanvas tells if the logo takes the whole canvas, as in the favicon:
+// true for icons and squares, which have no room for text.
+func fillsCanvas(format string, dim Format) bool {
+	return dim.Width == dim.Height && format != "avatar" && format != "instagram-post"
+}
+
+// cardScale is the size of a card, banner or screen relative to og-card, whose
+// layout they share.
+func cardScale(dim Format) float64 {
+	return float64(min(dim.Width, dim.Height)) / 630
 }
 
 func logoTransform(format, scene string, dim Format) string {
@@ -567,7 +590,21 @@ func logoTransform(format, scene string, dim Format) string {
 		scale = 15
 		tx = (float64(dim.Width) - logoBase*scale) / 2
 		ty = (float64(dim.Height)-logoBase*scale)/2 - 80
+	default:
+		if fillsCanvas(format, dim) {
+			scale = float64(dim.Width) / logoBase
+			break
+		}
+		s := cardScale(dim)
+		scale = 8 * s
+		tx = (float64(dim.Width) - logoBase*scale) / 2
+		ty = (float64(dim.Height)-logoBase*scale)/2 - 40*s
 	}
 
-	return fmt.Sprintf("translate(%.0f, %.0f) scale(%.0f)", tx, ty, scale)
+	return fmt.Sprintf("translate(%s, %s) scale(%s)", num(tx), num(ty), num(scale))
+}
+
+// num formats a number with at most 3 decimals and no trailing zeros.
+func num(v float64) string {
+	return strconv.FormatFloat(math.Round(v*1000)/1000, 'f', -1, 64)
 }

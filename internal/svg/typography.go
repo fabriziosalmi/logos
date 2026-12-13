@@ -13,15 +13,19 @@ type TextParams struct {
 
 // RenderTypography returns SVG text elements for title/subtitle.
 func RenderTypography(text TextParams, format, scene, primaryHex string) string {
-	if text.Title == "" {
+	dim := Formats[format]
+	if text.Title == "" || fillsCanvas(format, dim) {
 		return ""
 	}
 
 	title := html.EscapeString(text.Title)
 	subtitle := html.EscapeString(text.Subtitle)
 
-	titleSize := 48
-	subSize := 24
+	titleSize, subSize := 48.0, 24.0
+	titleYOffset, subGap := -10.0, 20.0
+	if subtitle == "" {
+		titleYOffset = 10
+	}
 	x := "50%"
 	y := "75%"
 	textAnchor := "middle"
@@ -36,23 +40,21 @@ func RenderTypography(text TextParams, format, scene, primaryHex string) string 
 		titleSize = 120
 		subSize = 48
 		y = "80%"
+	} else if format != "og-card" && format != "avatar" {
+		s := cardScale(dim)
+		titleSize, subSize, titleYOffset, subGap = titleSize*s, subSize*s, titleYOffset*s, subGap*s
 	}
-
-	titleYOffset := -10
-	if subtitle == "" {
-		titleYOffset = 10
-	}
-	subYOffset := titleSize/2 + 20
+	subYOffset := titleSize/2 + subGap
 
 	result := fmt.Sprintf(`
     <g class="typography">
-      <text x="%s" y="%s" dy="%dpx" text-anchor="%s" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="%dpx" font-weight="800" letter-spacing="-0.03em">%s</text>`,
-		x, y, titleYOffset, textAnchor, titleSize, title)
+      <text x="%s" y="%s" dy="%spx" text-anchor="%s" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="%spx" font-weight="800" letter-spacing="-0.03em">%s</text>`,
+		x, y, num(titleYOffset), textAnchor, num(titleSize), title)
 
 	if subtitle != "" {
 		result += fmt.Sprintf(`
-      <text x="%s" y="%s" dy="%dpx" text-anchor="%s" fill="#%s" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="%dpx" font-weight="500" opacity="0.8">%s</text>`,
-			x, y, subYOffset, textAnchor, primaryHex, subSize, subtitle)
+      <text x="%s" y="%s" dy="%spx" text-anchor="%s" fill="#%s" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="%spx" font-weight="500" opacity="0.8">%s</text>`,
+			x, y, num(subYOffset), textAnchor, primaryHex, num(subSize), subtitle)
 	}
 
 	result += "\n    </g>"

@@ -23,6 +23,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The server starts without a configuration file, with the built-in defaults
 - `logos render --shape=lucide:rocket` draws the icon instead of a circle
 - `logos render <app>` draws the shape of the app
+- 37 of the 41 formats (icons, social, devices, squares, banners, PWA) were empty: the logo was drawn at scale zero
+- A title no longer covers favicons and icons; on cards and banners its size follows the canvas
+- The badge follows the size of the canvas in every format
+- Generated paths stay inside their canvas with every format
 
 ## [1.0.0] - 2026-04-02
 
