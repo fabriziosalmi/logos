@@ -14,7 +14,7 @@ Open `http://localhost:3000` to see the dashboard.
 
 ## Adding Animations
 
-Animations are defined in [animation.go](file:///Users/fab/Documents/git/logos/internal/svg/animation.go) as CSS fragments applied inside the SVG `<style>` block. Target these classes:
+Animations are defined in [animation.go](internal/svg/animation.go) as CSS fragments applied inside the SVG `<style>` block. Target these classes:
 
 - `.core` — the inner symbol
 - `.orbit` — the secondary ring/shape
@@ -22,12 +22,12 @@ Animations are defined in [animation.go](file:///Users/fab/Documents/git/logos/i
 
 ## Adding Colors
 
-Named colors live in [palette.go](file:///Users/fab/Documents/git/logos/internal/svg/palette.go). Values are 6-digit hex codes without `#`.
+Named colors live in [palette.go](internal/svg/palette.go). Values are 6-digit hex codes without `#`.
 
 ## Adding Shapes
 
-- Built-in shapes are implemented in [shape.go](file:///Users/fab/Documents/git/logos/internal/svg/shape.go).
-- Icon packs are embedded from [web/icons](file:///Users/fab/Documents/git/logos/web/icons) and loaded at startup; see [iconpack.go](file:///Users/fab/Documents/git/logos/internal/svg/iconpack.go).
+- Built-in shapes are implemented in [shape.go](internal/svg/shape.go).
+- Icon packs are embedded from [web/icons](web/icons) and loaded at startup; see [iconpack.go](internal/svg/iconpack.go).
 
 ## Pull Requests
 

@@ -14,7 +14,7 @@ The server listens on `http://localhost:3000/`.
 
 ## Configuration file
 
-The server loads `config.yaml` if present; otherwise it falls back to `config.sample.yaml`.
+The server loads `config.yaml` if present; otherwise it falls back to `config.sample.yaml`, then to the built-in defaults.
 
 To create a local configuration:
 

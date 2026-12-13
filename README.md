@@ -23,7 +23,7 @@ Dashboard at `http://localhost:3000`.
 
 - The dashboard is served from the Go binary (embedded files) and uses only local CSS/JS.
 - No CDN, no Google Fonts, no remote assets required at runtime.
-- Configuration: the server loads `config.yaml` if present, otherwise falls back to `config.sample.yaml`.
+- Configuration: the server loads `config.yaml` if present, otherwise falls back to `config.sample.yaml`, then to the built-in defaults.
 
 ## API
 
@@ -226,7 +226,7 @@ docker compose up -d
 
 ## Third-Party Licenses
 
-Icon packs: Lucide (ISC), Heroicons (MIT). See [THIRD_PARTY_LICENSES.md](file:///Users/fab/Documents/git/logos/THIRD_PARTY_LICENSES.md).
+Icon packs: Lucide (ISC), Heroicons (MIT). See [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
 ## License
 

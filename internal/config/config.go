@@ -125,13 +125,31 @@ type AppConfig struct {
 	Shape     string `yaml:"shape"`
 }
 
+// Default returns the built-in configuration, with no apps and with the
+// environment overrides applied. It is what runs when there is no config file.
+func Default() *Config {
+	cfg := builtin()
+	applyEnv(cfg)
+	return cfg
+}
+
+// Load reads a YAML file on top of the built-in configuration.
 func Load(path string) (*Config, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return nil, fmt.Errorf("read config: %w", err)
 	}
 
-	cfg := &Config{
+	cfg := builtin()
+	if err := yaml.Unmarshal(data, cfg); err != nil {
+		return nil, fmt.Errorf("parse config: %w", err)
+	}
+	applyEnv(cfg)
+	return cfg, nil
+}
+
+func builtin() *Config {
+	return &Config{
 		Server: ServerConfig{
 			Host:            "0.0.0.0",
 			Port:            3000,
@@ -169,11 +187,9 @@ func Load(path string) (*Config, error) {
 			Shape:     "circle",
 		},
 	}
+}
 
-	if err := yaml.Unmarshal(data, cfg); err != nil {
-		return nil, fmt.Errorf("parse config: %w", err)
-	}
-
+func applyEnv(cfg *Config) {
 	if envPort := os.Getenv("PORT"); envPort != "" {
 		var port int
 		if _, err := fmt.Sscanf(envPort, "%d", &port); err == nil {
@@ -184,8 +200,6 @@ func Load(path string) (*Config, error) {
 	if envKey := os.Getenv("ADMIN_KEY"); envKey != "" {
 		cfg.Server.AdminKey = envKey
 	}
-
-	return cfg, nil
 }
 
 func (c *Config) Addr() string {
